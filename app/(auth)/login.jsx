@@ -2,6 +2,8 @@ import { StyleSheet, Text, Keyboard, TouchableWithoutFeedback } from 'react-nati
 import { Link } from 'expo-router'
 import { Colors } from '../../constants/Colors'
 import { useState } from 'react'
+import { useUser } from '../../hooks/useUser'
+
 
 import ThemedView from '../../components/ThemedView'
 import ThemedText from '../../components/ThemedText'
@@ -10,11 +12,16 @@ import ThemedButton from '../../components/ThemedButton'
 import ThemedTextImput from '../../components/ThemedTextImput'
 
 
+
 const Login = () => {
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+
+  const { user } = useUser()
+
   const handleSubmit = () => {
+    console.log('current user:', user)
     console.log("login form submitted", email, password)
   }
 
