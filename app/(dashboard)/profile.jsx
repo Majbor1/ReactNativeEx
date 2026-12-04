@@ -9,13 +9,13 @@ import ThemedButton from '../../components/ThemedButton'
 
 const Profile = () => {
 
-  const { logout } = useUser()
+  const { logout, user } = useUser()
 
   return (
     <ThemedView style={styles.container}>
 
       <ThemedText title={true} style={styles.heading}>
-        Your Email
+        {user.email}
       </ThemedText>
       <Spacer />
 
