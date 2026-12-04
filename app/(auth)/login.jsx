@@ -9,7 +9,7 @@ import ThemedView from '../../components/ThemedView'
 import ThemedText from '../../components/ThemedText'
 import Spacer from '../../components/Spacer'
 import ThemedButton from '../../components/ThemedButton'
-import ThemedTextImput from '../../components/ThemedTextImput'
+import ThemedTextImput from '../../components/ThemedTextInput'
 
 
 
@@ -18,11 +18,14 @@ const Login = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
-  const { user } = useUser()
+  const { login } = useUser()
 
-  const handleSubmit = () => {
-    console.log('current user:', user)
-    console.log("login form submitted", email, password)
+  const handleSubmit = async () => {
+    try {
+      await login(email, password)
+    } catch (error) {
+      
+    }
   }
 
   return (
