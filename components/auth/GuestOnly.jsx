@@ -1,7 +1,7 @@
 import { useUser } from '../../hooks/useUser'
 import { useRouter } from 'expo-router'
 import { useEffect } from 'react'
-import { Text } from 'react-native'
+import ThemedLoader from '../ThemedLoader'
 
 const GuestOnly = ({ children }) => {
   const { user, authChecked } = useUser()
@@ -13,13 +13,12 @@ const GuestOnly = ({ children }) => {
     }
   }, [user, authChecked])
 
-  
-  if (!authChecked || !user) {
+  if (!authChecked || user) {
     return (
-      <Text>Loading</Text>
+      <ThemedLoader />
     )
   }
-  
+
   return children
 }
 
