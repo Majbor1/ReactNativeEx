@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from "react"
-import { tables } from "../lib/appwrite"
+import { tables, client } from "../lib/appwrite"
 import { ID, Permission, Query, Role } from "react-native-appwrite"
 import { useUser } from "../hooks/useUser"
 
@@ -67,14 +67,35 @@ export function BooksProvider({children}) {
   }
 
   useEffect(() => {
+    let unsubscribe
+    const channel = `databases.${DATABASE_ID}.tables.${TABLE_ID}.rows`
 
     if (user) {
       fetchBooks()
+
+      unsubscribe = client.subscribe(channel, (response) => {
+        const { payload, events } = response
+        console.log(events)
+
+        if (events[0].includes("create")) {
+          setBooks((prevBooks) => [...prevBooks, payload])
+        }
+
+        if (events[0].includes("delete")) {
+          setBooks((prevBooks) => prevBooks.filter((book) => book.$id !== payload.$id))
+        }
+      })
+
     } else {
       setBooks([])
     }
 
+    return () => {
+      if (unsubscribe) unsubscribe()
+    }
+
   }, [user])
+
 
   return (
     <BooksContext.Provider 
