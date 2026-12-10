@@ -36,7 +36,6 @@ export function BooksProvider({children}) {
         databaseId: DATABASE_ID,
         tableId: TABLE_ID,
         rowId: id
-
       })
   
       return response 
@@ -65,7 +64,11 @@ export function BooksProvider({children}) {
 
   async function deleteBook(id) {
     try {
-      
+      await tables.deleteRow({
+        databaseId: DATABASE_ID,
+        tableId: TABLE_ID,
+        rowId: id
+      })
     } catch (error) {
       console.log(error.message)
     }
