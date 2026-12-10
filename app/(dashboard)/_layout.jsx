@@ -52,6 +52,12 @@ const DashboardLayout = () => {
                         />
                     )}}
                 />
+                <Tabs.Screen 
+                    name="books/[id]"
+                    options={{
+                        tabBarItemStyle: { display: "none" },
+                    }}
+                />
             </Tabs>
         </UserOnly>
     )

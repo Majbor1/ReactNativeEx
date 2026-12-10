@@ -1,15 +1,17 @@
 import { StyleSheet, FlatList, Pressable } from 'react-native'
 import { useBooks } from '../../hooks/useBooks'
 import { Colors } from '../../constants/Colors'
+import { useRouter } from 'expo-router'
 
 import Spacer from "../../components/Spacer"
 import ThemedText from "../../components/ThemedText"
 import ThemedView from "../../components/ThemedView"
-import ThemedCard from '../../components/ThemedCard'
+import ThemedCard from "../../components/ThemedCard"
+
 
 const Books = () => {
-
   const { books } = useBooks()
+  const router = useRouter()
 
   return (
     <ThemedView style={styles.container} safe={true}>
@@ -21,12 +23,17 @@ const Books = () => {
 
       <Spacer />
 
-      <FlatList 
+      <FlatList
         data={books}
         keyExtractor={(item) => item.$id}
         contentContainerStyle={styles.list}
-        renderItem={({item}) => (
-          <Pressable>
+        renderItem={({ item }) => (
+          <Pressable onPress={() =>
+                  router.push({
+                    pathname: "/books/[id]",
+                    params: { id: item.$id }
+                })
+              }>
             <ThemedCard style={styles.card}>
               <ThemedText style={styles.title}>{item.title}</ThemedText>
               <ThemedText>Written by {item.author}</ThemedText>
